@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>XemPhimVIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .page { display: none; }
+    .active { display: block; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+  <nav class="flex justify-between items-center p-4 bg-gray-800">
+    <div class="text-2xl font-bold text-yellow-400">XemPhimVIP</div>
+    <ul class="flex space-x-6">
+      <li><a href="#" onclick="showPage('home')" class="hover:text-yellow-400">Trang chủ</a></li>
+      <li><a href="#" onclick="showPage('watch')" class="hover:text-yellow-400">Xem phim</a></li>
+      <li><a href="#" onclick="showPage('vip')" class="hover:text-yellow-400">VIP</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="page active p-6">
+    <h1 class="text-3xl font-bold mb-4">Phim Mới Nhất</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <div class="bg-gray-800 rounded overflow-hidden shadow hover:scale-105 transition">
+        <img src="phim1.jpg" class="w-full h-40 object-cover">
+        <div class="p-2">
+          <h3 class="text-lg">Phim 1</h3>
+          <a href="#" onclick="showPage('watch')" class="text-yellow-400 text-sm">Xem ngay</a>
+        </div>
+      </div>
+      <div class="bg-gray-800 rounded overflow-hidden shadow hover:scale-105 transition">
+        <img src="phim2.jpg" class="w-full h-40 object-cover">
+        <div class="p-2">
+          <h3 class="text-lg">Phim 2</h3>
+          <a href="#" onclick="showPage('watch')" class="text-yellow-400 text-sm">Xem ngay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch" class="page p-6">
+    <h1 class="text-2xl font-bold mb-4">Phim 1 - Tập 1</h1>
+    <div class="w-full bg-black aspect-video mb-4">
+      <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p class="mb-4">Mô tả phim: Một bộ phim cực hot dành cho bạn.</p>
+    <h2 class="text-lg mb-2">Danh sách tập</h2>
+    <div class="flex space-x-2">
+      <button class="bg-gray-700 px-3 py-1 rounded hover:bg-yellow-400 hover:text-black">Tập 1</button>
+      <button class="bg-gray-700 px-3 py-1 rounded hover:bg-yellow-400 hover:text-black">Tập 2</button>
+    </div>
+    <div class="mt-6">
+      <h2 class="text-lg mb-2">Bình luận</h2>
+      <textarea class="w-full p-2 rounded bg-gray-800 border border-gray-700" placeholder="Viết bình luận..."></textarea>
+      <button class="mt-2 bg-yellow-400 text-black px-4 py-2 rounded">Gửi</button>
+    </div>
+  </section>
+
+  <section id="vip" class="page p-6">
+    <h1 class="text-3xl font-bold mb-6">Đăng Ký VIP</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-800 p-4 rounded">
+        <h2 class="text-xl font-bold mb-2">VIP 1 Tháng</h2>
+        <p class="mb-2">Xem phim không quảng cáo, tốc độ cao.</p>
+        <p class="text-yellow-400 font-bold">50.000 VNĐ</p>
+        <button class="mt-4 bg-yellow-400 text-black px-4 py-2 rounded">Chọn</button>
+      </div>
+      <div class="bg-gray-800 p-4 rounded">
+        <h2 class="text-xl font-bold mb-2">VIP 1 Năm</h2>
+        <p class="mb-2">Tiết kiệm 40%, ưu đãi đặc biệt.</p>
+        <p class="text-yellow-400 font-bold">500.000 VNĐ</p>
+        <button class="mt-4 bg-yellow-400 text-black px-4 py-2 rounded">Chọn</button>
+      </div>
+    </div>
+    <h2 class="text-2xl mt-8 mb-4">Nạp Thẻ Cào</h2>
+    <form class="bg-gray-800 p-4 rounded">
+      <input type="text" placeholder="Mã thẻ" class="w-full p-2 mb-2 rounded bg-gray-700">
+      <input type="text" placeholder="Số seri" class="w-full p-2 mb-2 rounded bg-gray-700">
+      <select class="w-full p-2 mb-2 rounded bg-gray-700">
+        <option>Chọn nhà mạng</option>
+        <option>Viettel</option>
+        <option>Mobifone</option>
+        <option>Vinaphone</option>
+      </select>
+      <button class="bg-yellow-400 text-black px-4 py-2 rounded">Nạp ngay</button>
+    </form>
+  </section>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0,0);
+    }
+  </script>
+</body>
+</html>
